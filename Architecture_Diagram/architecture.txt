@@ -1,0 +1,26 @@
+[User Uploads PDF]
+        |
+        v
+[Text Extraction (pypdf)] --> Preserves Page Metadata (page_number, source)
+        |
+        v
+[Chunking (RecursiveCharacterTextSplitter: 800 chars, 150 overlap)]
+        |
+        v
+[Embedding Model (models/text-embedding-004)]
+        |
+        v
+[Vector Store (FAISS Index)]
+        |
+        v
+[User Question] --> [Embed Query] --> [Similarity Search (Top-k = 4)]
+                                            |
+                                            v
+                                 [Retrieved Context + Metadata]
+                                            |
+                                            v
+                     [Gemini LLM with Strict Grounding Prompt]
+                                            |
+                    +-----------------------+-----------------------+
+                    v                                               v
+       [Grounded Answer + Page Citations]          ["Not found in the provided PDF"]
